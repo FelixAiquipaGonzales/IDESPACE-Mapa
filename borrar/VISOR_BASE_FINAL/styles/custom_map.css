@@ -1,0 +1,267 @@
+/* Custom Map Styles matching Main App Theme */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Overriding OpenLayers Controls for Dark Theme */
+.ol-control {
+    background-color: rgba(30, 36, 46, 0.85) !important;
+    border: 1px solid #334155;
+    padding: 2px !important;
+    border-radius: 4px !important;
+}
+
+.ol-control:hover {
+    background-color: rgba(30, 36, 46, 0.95) !important;
+}
+
+.ol-control button {
+    background-color: transparent !important;
+    color: #f8fafc !important;
+    font-size: 1.2em;
+}
+
+.ol-control button:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #3b82f6 !important;
+}
+
+.ol-attribution {
+    background: rgba(30, 36, 46, 0.8) !important;
+    color: #94a3b8 !important;
+}
+
+.ol-attribution a {
+    color: #3b82f6 !important;
+}
+
+/* Swipe Control */
+#swipe-control {
+    top: 170px;
+    left: 0.5em;
+    position: absolute;
+}
+
+#swipe-toggle-btn {
+    background: rgba(30, 36, 46, 0.9);
+    border: 1px solid #334155;
+    padding: 6px 10px;
+    cursor: pointer;
+    color: #f8fafc;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+}
+
+#swipe-toggle-btn:hover {
+    background: #2a3241;
+    color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+#swipe-container {
+    display: none;
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    z-index: 1000;
+    background: rgba(21, 26, 33, 0.95);
+    padding: 12px 20px;
+    border-radius: 8px;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    border: 1px solid #334155;
+    color: #f8fafc;
+    backdrop-filter: blur(8px);
+}
+
+#swipe-container label {
+    margin-right: 10px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+#swipe-container select {
+    margin-right: 15px;
+    padding: 4px 8px;
+    background: #0b0e11;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    border-radius: 4px;
+}
+
+#swipe-container select:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+#swipe-slider {
+    vertical-align: middle;
+    width: 220px;
+    accent-color: #3b82f6;
+}
+
+#swipe-close-btn {
+    background: transparent;
+    border: none;
+    margin-left: 12px;
+    font-size: 1.1rem;
+    color: #94a3b8;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#swipe-close-btn:hover {
+    color: #f43f5e;
+}
+
+/* Minimap */
+#minimap-container {
+    position: absolute;
+    right: 18px;
+    bottom: 40px;
+    width: 140px;
+    height: 110px;
+    z-index: 1200;
+    background: rgba(21, 26, 33, 0.9);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    border-radius: 8px;
+    border: 1px solid #334155;
+    padding: 4px;
+    transition: all 0.3s ease;
+}
+
+#minimap-container:hover {
+    border-color: #3b82f6;
+    transform: scale(1.02);
+}
+
+#minimap {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    opacity: 0.9;
+}
+
+/* Popup */
+.ol-popup {
+    position: absolute;
+    background-color: #1e242e;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    bottom: 12px;
+    left: -50px;
+    min-width: 280px;
+    color: #f8fafc;
+}
+
+.ol-popup:after, .ol-popup:before {
+    top: 100%;
+    border: solid transparent;
+    content: " ";
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.ol-popup:after {
+    border-top-color: #1e242e;
+    border-width: 10px;
+    left: 48px;
+    margin-left: -10px;
+}
+
+.ol-popup:before {
+    border-top-color: #334155;
+    border-width: 11px;
+    left: 48px;
+    margin-left: -11px;
+}
+
+.ol-popup-closer {
+    text-decoration: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #94a3b8;
+}
+
+.ol-popup-closer:after {
+    content: "✖";
+}
+
+.ol-popup-closer:hover {
+    color: #f43f5e;
+}
+
+/* Content Container */
+#contenidoArchivo {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    max-width: 300px;
+    max-height: 400px;
+    background: rgba(21, 26, 33, 0.95);
+    color: #f8fafc;
+    overflow: auto;
+    padding: 12px;
+    font-size: 0.85rem;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    z-index: 1300;
+    white-space: pre-wrap;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+}
+
+/* Fixed Image Container */
+#imagen-container {
+    position: absolute;
+    left: 10px;
+    bottom: 30px;
+    width: 160px;
+    height: auto;
+    padding: 10px;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(21, 26, 33, 0.6);
+    border-radius: 8px;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+#imagen-container img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+/* Scrollbar for content */
+#contenidoArchivo::-webkit-scrollbar {
+    width: 6px;
+}
+
+#contenidoArchivo::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.1);
+}
+
+#contenidoArchivo::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+}
+
+#contenidoArchivo::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="./resources/ol.css">
+  <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+  <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+  <link rel="stylesheet" href="./resources/qgis2web.css">
+
+  <!-- Custom Dark Theme Styles -->
+  <link rel="stylesheet" href="styles/custom_map.css">
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/ol@6.15.1/dist/ol.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/shpjs@latest/dist/shp.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fflate/umd/index.js"></script>
+
+  <title></title>
+</head>
+
+<body>
+  <div id="map">
+    <div id="popup" class="ol-popup">
+      <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+      <div id="popup-content"></div>
+    </div>
+  </div>
+
+  <div id="contenidoArchivo" style="display:none;"></div>
+
+  <div class="ol-control ol-unselectable" id="swipe-control">
+    <button id="swipe-toggle-btn" title="Swipe" type="button">
+      <i class="fas fa-arrows-alt-h"></i>
+    </button>
+  </div>
+
+  <div id="swipe-container">
+    <label for="layer-select">Capa a comparar:</label>
+    <select id="layer-select">
+      <option value="NDMI">NDMI</option>
+      <option value="SAVI">SAVI</option>
+      <option value="UEE">UEE</option>
+    </select>
+    <input type="range" min="0" max="100" value="50" id="swipe-slider">
+    <button id="swipe-close-btn" title="Cerrar"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Minimap -->
+  <div id="minimap-container">
+    <div id="minimap"></div>
+  </div>
+
+  <!-- Fixed Image -->
+  <div id="imagen-container">
+    <img src="images/LEYENDA_FISICA.png" alt="Leyenda Física" />
+  </div>
+
+  <script src="resources/qgis2web_expressions.js"></script>
+  <script src="resources/proj4.js"></script>
+  <script>proj4.defs('EPSG:3857', '+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs');</script>
+  <script src="./resources/functions.js"></script>
+  <script src="./resources/ol.js"></script>
+  <script src="./resources/ol-layerswitcher.js"></script>
+  <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+  <script src="layers/Areadeestudio_4.js"></script>
+  <script src="layers/piscigranjasactuales_5.js"></script>
+  <script src="layers/piscigranjas_finales_6.js"></script>
+  <script src="styles/Areadeestudio_4_style.js"></script>
+  <script src="styles/piscigranjasactuales_5_style.js"></script>
+  <script src="styles/piscigranjas_finales_6_style.js"></script>
+  <script src="./layers/layers.js" type="text/javascript"></script>
+  <script src="./resources/Autolinker.min.js"></script>
+  <script src="./resources/qgis2web.js"></script>
+
+  <script>
+    // --- Minimap Logic ---
+    var minimapView = new ol.View({
+      center: map.getView().getCenter(),
+      zoom: Math.max(map.getView().getZoom() - 4, 2),
+      projection: map.getView().getProjection()
+    });
+
+    var minimap = new ol.Map({
+      target: 'minimap',
+      controls: [],
+      interactions: [],
+      layers: [
+        new ol.layer.Tile({
+          source: new ol.source.OSM()
+        })
+      ],
+      view: minimapView
+    });
+
+    var extentFeature = new ol.Feature();
+    var extentLayer = new ol.layer.Vector({
+      source: new ol.source.Vector({
+        features: [extentFeature]
+      }),
+      style: new ol.style.Style({
+        stroke: new ol.style.Stroke({
+          color: 'rgba(59, 130, 246, 0.9)',
+          width: 2
+        }),
+        fill: new ol.style.Fill({
+          color: 'rgba(59, 130, 246, 0.1)'
+        })
+      })
+    });
+    minimap.addLayer(extentLayer);
+
+    function updateMiniRect() {
+      var view = map.getView();
+      var size = map.getSize();
+      if (!size) return;
+      var extent = view.calculateExtent(size);
+      extentFeature.setGeometry(ol.geom.Polygon.fromExtent(extent));
+      minimapView.setCenter(view.getCenter());
+      minimapView.setZoom(Math.max(view.getZoom() - 4, 2));
+    }
+
+    map.getView().on('change:center', updateMiniRect);
+    map.getView().on('change:resolution', updateMiniRect);
+    map.on('moveend', updateMiniRect);
+    updateMiniRect();
+
+    // --- Data Loading Logic ---
+
+    // Utility to convert base64 to ArrayBuffer
+    function base64ToArrayBuffer(base64) {
+      const binary_string = window.atob(base64);
+      const len = binary_string.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary_string.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    window.addEventListener('message', function (event) {
+      if (event.data.tipo === 'archivo-cargado') {
+        const data = event.data.datos;
+        const name = event.data.nombre;
+        const format = event.data.formato || 'geojson'; // Default to geojson if not provided
+
+        console.log("Recibido archivo:", name, "Formato:", format);
+
+        if (format === 'zip' || format === 'kmz') {
+          // Handle binary formats using shpjs
+          try {
+            const buffer = base64ToArrayBuffer(data);
+
+            // shpjs handles zip (shapefiles) directly. 
+            // For KMZ, we might need to unzip first or use a different parser if shpjs doesn't support it directly.
+            // However, the user mentioned shpjs. Let's try shpjs for zip.
+
+            if (format === 'zip') {
+              shp(buffer).then(function (geojson) {
+                addGeoJSONLayer(geojson, name);
+              }).catch(function (err) {
+                console.error("Error parsing ZIP/Shapefile:", err);
+                alert("Error al procesar el archivo ZIP/Shapefile.");
+              });
+            } else if (format === 'kmz') {
+              // For KMZ, we typically need to unzip and find the KML.
+              // Since we have fflate, we can unzip.
+              // But for simplicity, let's assume the user might have meant KML or simple KMZ.
+              // OpenLayers has a KML format reader.
+              // We need to convert the buffer to a Blob or text.
+
+              // Let's try to use OpenLayers KML format directly if it's KML.
+              // If it's KMZ (zipped KML), we need to unzip.
+
+              // NOTE: Implementing full KMZ support in browser without a dedicated lib is tricky.
+              // Let's try a basic unzip approach using fflate if available, or just alert.
+              // Given the libraries included, let's try to use fflate to unzip 'doc.kml'.
+
+              try {
+                const unzipped = fflate.unzipSync(new Uint8Array(buffer));
+                // Find a .kml file
+                let kmlContent = null;
+                for (const filename in unzipped) {
+                  if (filename.toLowerCase().endsWith('.kml')) {
+                    kmlContent = new TextDecoder().decode(unzipped[filename]);
+                    break;
+                  }
+                }
+
+                if (kmlContent) {
+                  const kmlFormat = new ol.format.KML({ extractStyles: true });
+                  const features = kmlFormat.readFeatures(kmlContent, {
+                    featureProjection: map.getView().getProjection()
+                  });
+                  addFeaturesLayer(features, name);
+                } else {
+                  alert("No se encontró un archivo KML dentro del KMZ.");
+                }
+              } catch (e) {
+                console.error("Error unzipping KMZ:", e);
+                alert("Error al procesar el archivo KMZ.");
+              }
+            }
+
+          } catch (e) {
+            console.error("Error processing binary file:", e);
+            alert("Error al procesar el archivo binario.");
+          }
+
+        } else {
+          // Handle GeoJSON / JSON
+          let features;
+          try {
+            const geojsonObject = (typeof data === 'string') ? JSON.parse(data) : data;
+            features = new ol.format.GeoJSON().readFeatures(geojsonObject, {
+              featureProjection: map.getView().getProjection()
+            });
+            addFeaturesLayer(features, name);
+          } catch (e) {
+            console.error("Error parsing GeoJSON:", e);
+            alert('Error al interpretar GeoJSON');
+          }
+        }
+      }
+    });
+
+    function addFeaturesLayer(features, name) {
+      if (!features || features.length === 0) {
+        alert("No se encontraron geometrías válidas en el archivo.");
+        return;
+      }
+
+      const vectorSource = new ol.source.Vector({
+        features: features
+      });
+
+      // Random color for new layer
+      const color = '#' + Math.floor(Math.random() * 16777215).toString(16);
+
+      const vectorLayer = new ol.layer.Vector({
+        source: vectorSource,
+        style: new ol.style.Style({
+          stroke: new ol.style.Stroke({
+            color: color,
+            width: 2
+          }),
+          fill: new ol.style.Fill({
+            color: color + '40' // 25% opacity
+          }),
+          image: new ol.style.Circle({
+            radius: 6,
+            fill: new ol.style.Fill({ color: color }),
+            stroke: new ol.style.Stroke({ color: '#fff', width: 1 })
+          })
+        }),
+        title: name // For LayerSwitcher if configured
+      });
+
+      map.addLayer(vectorLayer);
+
+      // Zoom to extent
+      const extent = vectorSource.getExtent();
+      if (!ol.extent.isEmpty(extent)) {
+        map.getView().fit(extent, { padding: [50, 50, 50, 50], duration: 1000 });
+      }
+
+      alert(`Capa "${name}" cargada con éxito.`);
+    }
+
+    function addGeoJSONLayer(geojson, name) {
+      const features = new ol.format.GeoJSON().readFeatures(geojson, {
+        featureProjection: map.getView().getProjection()
+      });
+      addFeaturesLayer(features, name);
+    }
+
+  </script>
+</body>
+
+</html>

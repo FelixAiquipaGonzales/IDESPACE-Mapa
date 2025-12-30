@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description"
+    content="Geo Portal informativo donde se muestra las Construcciones Idóneas para Piscigranjas el el centro piscícola El Ingenio" />
+  <meta name="keywords"
+    content="geomática, base de datos geoespacial, geovisor, Sistemas de informacion geografica, ide, piscigranjas" />
+  <meta name="author" content="Felix A. Aiquipa Gonzales" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" sizes="16x16 32x32 48x48" type="image/png" href="icono.jpg" />
+  <title>ARCHIVOS DESCARGABLES - IDESPACE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a0e14 0%, #151b25 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .top-navbar {
+      background: linear-gradient(135deg, rgba(15, 20, 25, 0.95) 0%, rgba(26, 31, 41, 0.95) 100%);
+      border-bottom: 3px solid #0ea5e9;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 8px 32px rgba(14, 165, 233, 0.15), 0 0 60px rgba(123, 255, 0, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 1rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #0ea5e9;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.3), inset 0 0 20px rgba(123, 255, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .navbar-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .navbar-content {
+      flex: 1;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .navbar-brand-main {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0ea5e9 0%, #7bff00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.01em;
+    }
+
+    .navbar-brand-icon {
+      color: #0ea5e9;
+      font-size: 0.9rem;
+    }
+
+    .navbar-title h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .navbar-title p {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin: 0.25rem 0 0 0;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+    }
+
+    .header {
+      display: none;
+    }
+
+    .main-content-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(123, 255, 0, 0.05) 100%);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(14, 165, 233, 0.2);
+    }
+
+    .main-content-title h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0ea5e9 0%, #7bff00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .main-content-title p {
+      font-size: 1rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, #1a1f29 0%, #252b37 100%);
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #334155;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .section-header:hover {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+      transform: translateX(4px);
+    }
+
+    .section-icon {
+      font-size: 1.5rem;
+      color: #0ea5e9;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(14, 165, 233, 0.1);
+      border-radius: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      flex: 1;
+    }
+
+    .section-count {
+      background: #0ea5e9;
+      color: #000;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .toggle-icon {
+      font-size: 1rem;
+      color: #0ea5e9;
+      transition: transform 0.3s ease;
+      margin-left: auto;
+    }
+
+    .section-header[data-collapsed="true"] .toggle-icon {
+      transform: rotate(-90deg);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cards-grid.collapsed {
+      display: none;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #1a1f29 0%, #0f1419 100%);
+      border: 1px solid #334155;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(123, 255, 0, 0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: #0ea5e9;
+      box-shadow: 0 8px 40px rgba(14, 165, 233, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(14, 165, 233, 0.1);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #0ea5e9;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1rem;
+    }
+
+    .card-url {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: #000000;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #1e293b;
+      word-break: break-all;
+      font-size: 0.85rem;
+    }
+
+    .card-url i {
+      color: #0ea5e9;
+      flex-shrink: 0;
+    }
+
+    .card-url-text {
+      color: #64748b;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .btn-download {
+      width: 100%;
+      padding: 0.875rem 1.5rem;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #fff;
+      border: none;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .btn-download::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-download:hover::before {
+      left: 100%;
+    }
+
+    .btn-download:hover {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .btn-download i {
+      font-size: 1.1rem;
+    }
+
+    .back-button {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4);
+      transition: all 0.3s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 32px rgba(14, 165, 233, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem 0.75rem;
+      }
+
+      .main-title {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .section-header {
+        padding: 0.875rem 1rem;
+      }
+
+      .section-title {
+        font-size: 1.2rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+      }
+
+      .card-title {
+        font-size: 1rem;
+      }
+
+      .btn-download {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.95rem;
+      }
+
+      .back-button {
+        width: 50px;
+        height: 50px;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 1.75rem;
+      }
+
+      .header {
+        margin-bottom: 2rem;
+        padding: 1rem 0.5rem;
+      }
+
+      .section {
+        margin-bottom: 2rem;
+      }
+
+      .section-header {
+        padding: 0.75rem 0.875rem;
+        gap: 0.75rem;
+      }
+
+      .section-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.25rem;
+      }
+
+      .section-title {
+        font-size: 1.05rem;
+      }
+
+      .section-count {
+        padding: 0.2rem 0.6rem;
+        font-size: 0.8rem;
+      }
+
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+      }
+
+      .card-url {
+        padding: 0.625rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Loading animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .section:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .section:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .section:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    .section:nth-child(5) {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Navigation Bar -->
+  <div class="top-navbar">
+    <div class="navbar-logo">
+      <img src="icono.jpg" alt="XGEOSPACE Logo">
+    </div>
+    <div class="navbar-content">
+      <div class="navbar-brand">
+        <span class="navbar-brand-main">XGEOSPACE</span>
+        <span class="navbar-brand-icon"><i class="fas fa-map-location-dot"></i></span>
+      </div>
+      <div class="navbar-title">
+        <h2>Construcciones Idóneas para Piscigranjas</h2>
+        <p>Centro Piscícola "El Ingenio" • Recursos Descargables</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="main-content-title">
+      <h1>Archivos Descargables</h1>
+      <p>Productos cartográficos y datos geoespaciales del proyecto</p>
+    </div>
+
+    <!-- Zonas Seguras -->
+    <div class="section">
+      <div class="section-header" data-collapsed="true" onclick="toggleSection(this)">
+        <div class="section-icon"><i class="fas fa-shield-alt"></i></div>
+        <h2 class="section-title">Zonas Seguras</h2>
+        <span class="section-count">6</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="cards-grid collapsed">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+            <h3 class="card-title">DEM FINAL - RASTER</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1vUbACfT-RUXI2oiMAPLTzogpXTm78vnC</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1vUbACfT-RUXI2oiMAPLTzogpXTm78vnC/view?usp=sharing', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-palette"></i></div>
+            <h3 class="card-title">DEM FINAL - ESTILOS</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1mz6MtmUj-J-UONozuUEFJm3BX1mONRxj</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1mz6MtmUj-J-UONozuUEFJm3BX1mONRxj/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-cloud-rain"></i></div>
+            <h3 class="card-title">PRECIPITACIÓN FINAL - ESTILOS</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1vLtmxvL6MINtmBo5sZXOQg6meiKP84Lk</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1vLtmxvL6MINtmBo5sZXOQg6meiKP84Lk/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-cloud-rain"></i></div>
+            <h3 class="card-title">PRECIPITACIÓN FINAL - RASTER</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/18zIXN5teSQx9fp56UI-ZTnR-37HZopFv</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/18zIXN5teSQx9fp56UI-ZTnR-37HZopFv/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-mountain"></i></div>
+            <h3 class="card-title">PENDIENTE FINAL - ESTILOS</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1jk_FNZpmjlXInbmqWwvMcOpahk_kux-W</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1jk_FNZpmjlXInbmqWwvMcOpahk_kux-W/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-mountain"></i></div>
+            <h3 class="card-title">PENDIENTE FINAL - RASTER</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1vqaYgznqFSp92uQyUmINrVTW8psSWpjc</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1vqaYgznqFSp92uQyUmINrVTW8psSWpjc/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zonas naturalmente idóneas -->
+    <div class="section">
+      <div class="section-header" data-collapsed="true" onclick="toggleSection(this)">
+        <div class="section-icon"><i class="fas fa-leaf"></i></div>
+        <h2 class="section-title">Zonas Naturalmente Idóneas</h2>
+        <span class="section-count">6</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="cards-grid collapsed">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <h3 class="card-title">NDMI - SHAPEFILE</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1vUbACfT-RUXI2oiMAPLTzogpXTm78vnC</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1vUbACfT-RUXI2oiMAPLTzogpXTm78vnC/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+            <h3 class="card-title">NDMI - RASTER</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1xu2CesoPQgs02PQPnbXIAwFIcz8KMr7d</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1xu2CesoPQgs02PQPnbXIAwFIcz8KMr7d/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-water"></i></div>
+            <h3 class="card-title">NDWI - SHAPEFILE</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1zxy2-j2_mMhPxm5MPwnxEEEICo5FEdr5</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1zxy2-j2_mMhPxm5MPwnxEEEICo5FEdr5/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-water"></i></div>
+            <h3 class="card-title">NDWI - RASTER</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1A_8F21_pdhc-ur3Vi-PZJFqvT0p1Acbf</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1A_8F21_pdhc-ur3Vi-PZJFqvT0p1Acbf/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-seedling"></i></div>
+            <h3 class="card-title">SAVI - SHAPEFILE</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1KTDrj41GRvY5AMiyrX7ik2fEA3sDLlWd</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1KTDrj41GRvY5AMiyrX7ik2fEA3sDLlWd/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-seedling"></i></div>
+            <h3 class="card-title">SAVI - RASTER</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/19ki66wmEdPYuTngrlf9aSBvdGOqMBwmT</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/19ki66wmEdPYuTngrlf9aSBvdGOqMBwmT/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rutas de acceso adecuadas -->
+    <div class="section">
+      <div class="section-header" data-collapsed="true" onclick="toggleSection(this)">
+        <div class="section-icon"><i class="fas fa-route"></i></div>
+        <h2 class="section-title">Rutas de Acceso Adecuadas</h2>
+        <span class="section-count">4</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="cards-grid collapsed">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-chart-area"></i></div>
+            <h3 class="card-title">CAPACIDAD DE USO MAYOR DE TIERRAS</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1wRnPaIcVBDqxxI5ppjr8YRH2e9aJDXCl</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1wRnPaIcVBDqxxI5ppjr8YRH2e9aJDXCl/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-mountain"></i></div>
+            <h3 class="card-title">PENDIENTE FINAL - RASTER</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1R_7lwM5iY3tNsOlDBvo4e7Mu7I9iVXbX</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1R_7lwM5iY3tNsOlDBvo4e7Mu7I9iVXbX/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <h3 class="card-title">PENDIENTE FINAL - SHAPEFILE</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1P7uvPLtDqndl31u6RsL95TjkB2ofzelO</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1P7uvPLtDqndl31u6RsL95TjkB2ofzelO/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+            <h3 class="card-title">TIPO DE SUELO</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1a1POjmOIiJ5n466SgpqndU556OxTqKTy</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1a1POjmOIiJ5n466SgpqndU556OxTqKTy/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unidad Ecológica y Económica -->
+    <div class="section">
+      <div class="section-header" data-collapsed="true" onclick="toggleSection(this)">
+        <div class="section-icon"><i class="fas fa-globe-americas"></i></div>
+        <h2 class="section-title">Unidad Ecológica y Económica</h2>
+        <span class="section-count">4</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="cards-grid collapsed">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+            <h3 class="card-title">SUB MODELO 01</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1TEJWLkU11Bc4mU59IdMco4M5zZ1ZjSkF</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1TEJWLkU11Bc4mU59IdMco4M5zZ1ZjSkF/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+            <h3 class="card-title">SUB MODELO 02</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1WiCd5IYaD7lpdXOFXHTOk-Zg3s0HvTZi</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1WiCd5IYaD7lpdXOFXHTOk-Zg3s0HvTZi/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+            <h3 class="card-title">SUB MODELO 03</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/1maEhhtk3ZU6uxhdoQHBxV7cSQ0ZN2Szm</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/1maEhhtk3ZU6uxhdoQHBxV7cSQ0ZN2Szm/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            <h3 class="card-title">UNIDAD Ecológica Económica</h3>
+          </div>
+          <div class="card-body">
+            <div class="card-url">
+              <i class="fas fa-link"></i>
+              <span class="card-url-text">drive.google.com/file/d/17KpN_P23GWAV-1HcGUVH9fElxWKwhiOf</span>
+            </div>
+          </div>
+          <button class="btn-download"
+            onclick="window.open('https://drive.google.com/file/d/17KpN_P23GWAV-1HcGUVH9fElxWKwhiOf/view?usp=drive_link', '_blank')">
+            <i class="fas fa-download"></i>
+            Descargar Archivo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Geovisor Button -->
+  <button class="back-button" onclick="window.location.href='https://xgeospace.web.app/'" title="Volver al Inicio">
+    <i class="fas fa-home"></i>
+  </button>
+
+  <script>
+    function toggleSection(header) {
+      const grid = header.nextElementSibling;
+      const isCollapsed = header.getAttribute('data-collapsed') === 'true';
+      
+      if (isCollapsed) {
+        grid.classList.remove('collapsed');
+        header.setAttribute('data-collapsed', 'false');
+      } else {
+        grid.classList.add('collapsed');
+        header.setAttribute('data-collapsed', 'true');
+      }
+    }
+  </script>
+</body>
+
+</html>

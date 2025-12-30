@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Geo Portal informativo donde se muestra las Construcciones Idóneas para Piscigranjas el el centro piscícola El Ingenio" />
+    <meta name="keywords"
+        content="geomática, base de datos geoespacial, geovisor, Sistemas de informacion geografica, ide, piscigranjas" />
+    <meta name="author" content="Felix A. Aiquipa Gonzales" />
+
+    <title>IDESPACE | Geovisor</title>
+
+    <link rel="icon" sizes="16x16 32x32 48x48" type="image/png" href="icono.jpg" />
+
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/loader.css" />
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-container">
+        <div class="loader">
+            <i class="fas fa-globe-americas fa-spin"></i>
+            <p>Cargando Geoportal...</p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <button class="hamburger-btn" id="sidebarToggle" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        <a class="navbar-brand" href="https://xgeospace.web.app/">
+            <img src="xgeospace_logo.png" alt="xgeospace Logo" />
+            <span>Construcciones Idóneas para Piscigranjas en el centro piscícola "El Ingenio"</span>
+        </a>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <i class="fas fa-layer-group"></i>
+                    IDESPACE
+                    <i class="fas fa-globe-americas sidebar-globe-spin"></i>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+
+                <!-- Section: Metadatos y Recursos -->
+                <div class="sidebar-section">
+                    <div class="section-header collapsed" onclick="toggleSection(this)">
+                        <div class="section-title">
+                            <i class="fas fa-file-alt"></i>
+                            Metadatos y Recursos
+                        </div>
+                        <i class="fas fa-chevron-down section-toggle"></i>
+                    </div>
+                    <div class="section-content collapsed">
+                        <div class="tools-section">
+                            <button class="tool-button" data-url="https://meta-ingenio.web.app/">
+                                <i class="fas fa-globe"></i> Perfil Básico de Metadatos
+                            </button>
+                            <button class="tool-button" data-url="https://servicio-ingenio.web.app/">
+                                <i class="fas fa-satellite"></i> Servicios interoperables WMS
+                            </button>
+                            <button class="tool-button" onclick="window.open('capas_table.html', '_blank')">
+                                <i class="fas fa-mountain"></i> Descargables del proyecto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Leyenda -->
+                <div class="sidebar-section">
+                    <div class="section-header collapsed" onclick="toggleSection(this)">
+                        <div class="section-title">
+                            <i class="fas fa-map"></i>
+                            Leyenda de capas
+                        </div>
+                        <i class="fas fa-chevron-down section-toggle"></i>
+                    </div>
+                    <div class="section-content collapsed">
+                        <div class="tools-section">
+                            <button class="tool-button" onclick="mostrarLeyenda('LEYENDA/ZEE_LEYENDA.png')">
+                                Unidad Ecológica Económica (UEE)
+                            </button>
+                            <button class="tool-button" onclick="mostrarLeyenda('LEYENDA/SAVI_LEYENDA.png')">
+                                Submodelo 01 - Zonas Seguras
+                            </button>
+                            <button class="tool-button" onclick="mostrarLeyenda('LEYENDA/NDMI_LEYENDA.png')">
+                                Submodelo 02 - Zonas Naturalmente Idóneas
+                            </button>
+                            <button class="tool-button" onclick="mostrarLeyenda('LEYENDA/ruta.png')">
+                                Submodelo 03 - Rutas de acceso adecuadas
+                            </button>
+                        </div>
+                        <div id="imagen-leyenda" style="margin-top: 1rem; text-align: center;"></div>
+                    </div>
+                </div>
+
+                <!-- Section: Mapas Temáticos -->
+                <div class="sidebar-section">
+                    <div class="section-header collapsed" onclick="toggleSection(this)">
+                        <div class="section-title">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Mapas Temáticos
+                        </div>
+                        <i class="fas fa-chevron-down section-toggle"></i>
+                    </div>
+                    <div class="section-content collapsed">
+                        <div class="tools-section">
+                            <button class="tool-button" onclick="abrirMapaTematico('mapas_tematicos/ZEE.pdf')">
+                                Mapa Temático UEE
+                            </button>
+                            <button class="tool-button" onclick="abrirMapaTematico('mapas_tematicos/savi.pdf')">
+                                Mapa Temático SAVI
+                            </button>
+                            <button class="tool-button" onclick="abrirMapaTematico('mapas_tematicos/ndmi.pdf')">
+                                Mapa Temático NDMI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Análisis Estadístico -->
+                <div class="sidebar-section">
+                    <div class="section-header collapsed" onclick="toggleSection(this)">
+                        <div class="section-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Análisis Estadístico
+                        </div>
+                        <i class="fas fa-chevron-down section-toggle"></i>
+                    </div>
+                    <div class="section-content collapsed">
+                        <div class="tools-section">
+                            <button class="tool-button" onclick="mostrarImagen('estadistica/general.png')">
+                                Estadística General
+                            </button>
+                            <button class="tool-button" onclick="mostrarImagen('estadistica/tabla.png')">
+                                Cuadro de Resumen
+                            </button>
+                            <button class="tool-button" onclick="mostrarImagen('estadistica/grafico_De_barras.png')">
+                                Gráfico de Barras
+                            </button>
+                            <button class="tool-button" onclick="mostrarImagen('estadistica/grafico_de_torta.png')">
+                                Gráfico de Torta
+                            </button>
+                        </div>
+                        <div id="imagen-estadistica" style="margin-top: 1rem; text-align: center;"></div>
+                    </div>
+                </div>
+
+                <!-- Section: Herramientas -->
+                <div class="sidebar-section">
+                    <div class="section-header collapsed" onclick="toggleSection(this)">
+                        <div class="section-title">
+                            <i class="fas fa-tools"></i>
+                            Herramientas
+                        </div>
+                        <i class="fas fa-chevron-down section-toggle"></i>
+                    </div>
+                    <div class="section-content collapsed">
+                        <div class="tools-section">
+                            <button class="tool-button" onclick="cargarDatos()">
+                                <i class="fas fa-upload"></i> Cargar Datos
+                            </button>
+                            <button class="tool-button" onclick="exportarDatos()">
+                                <i class="fas fa-download"></i> Exportar
+                            </button>
+                            <button class="tool-button" onclick="activarSwipe()">
+                                <i class="fas fa-arrows-alt-h"></i> Swipe
+                            </button>
+                            <button class="tool-button" onclick="imprimirMapa()">
+                                <i class="fas fa-print"></i> Imprimir Mapa
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Información -->
+                <div class="sidebar-section">
+                    <div class="section-header collapsed" onclick="toggleSection(this)">
+                        <div class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Información
+                        </div>
+                        <i class="fas fa-chevron-down section-toggle"></i>
+                    </div>
+                    <div class="section-content collapsed">
+                        <div class="info-panel">
+                            <div class="info-item">
+                                <span class="info-label"><strong>Departamento:</strong></span>
+                                <span class="info-value">Junín</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label"><strong>Provincia:</strong></span>
+                                <span class="info-value">Huancayo</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label"><strong>Distrito:</strong></span>
+                                <span class="info-value">Ingenio</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label"><strong>Coord:</strong></span>
+                                <span class="info-value">WGS84 UTM-18S</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label"><strong>Dev:</strong></span>
+                                <span class="info-value">Geom. Felix Aiquipa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main id="map">
+            <iframe src="VISOR_BASE_FINAL/index.html" title="Visor de Mapas"></iframe>
+        </main>
+
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Modal: Exportar -->
+    <div id="modalExportar" class="modal">
+        <h3>Exportar Mapa Temático</h3>
+        <p>Selecciona un mapa para descargar en PDF:</p>
+        <select id="selectMapas">
+            <option value="ZEE">Mapa Temático UEE</option>
+            <option value="SAVI">Mapa Temático SAVI</option>
+            <option value="NDMI">Mapa Temático NDMI</option>
+        </select>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="cerrarModalExportar()">Cancelar</button>
+            <button class="btn btn-primary" onclick="exportarPDFSeleccionado()">Exportar PDF</button>
+        </div>
+    </div>
+
+    <!-- Welcome Modal -->
+    <div id="modalBienvenida" class="modal-overlay">
+        <div class="modal-content animate-pop-in">
+            <span class="close-welcome" onclick="cerrarBienvenida()">&times;</span>
+            <div class="welcome-header">
+                <h2>Bienvenido al Geoportal de XGeospace</h2>
+            </div>
+            <div class="welcome-body">
+                <img src="xgeospace_logo.png" alt="Geoportal Illustration" class="welcome-img">
+                <p>
+                    Esta plataforma web busca proponer áreas idóneas para la construcción de piscigranjas en el Centro
+                    Piscícola de Ingenio, en Huancayo. Ante la problemática actual de baja economía, causada por
+                    factores ambientales, climáticos y otros, el geoportal ofrece herramientas de análisis espacial que
+                    integran datos geoespaciales relevantes para identificar zonas óptimas para la acuicultura.
+                </p>
+                <p>
+                    Con esta solución, se facilita la toma de decisiones informadas, promoviendo un desarrollo
+                    sostenible y eficiente del sector piscícola, contribuyendo así a mejorar la productividad y la
+                    economía local mediante el uso estratégico de los recursos territoriales.
+                </p>
+            </div>
+            <div class="welcome-footer">
+                <button class="btn btn-primary" onclick="cerrarBienvenida()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Cargar Datos -->
+    <div id="modalCargaDatos" class="modal">
+        <h3>Agregar Datos al Mapa</h3>
+        <p>Carga un archivo local o pega código GeoJSON/WKT.</p>
+
+        <div class="modal-actions" style="justify-content: flex-start; margin-bottom: 1rem;">
+            <button class="btn btn-secondary" onclick="seleccionarArchivo()">Cargar Archivo</button>
+            <button class="btn btn-secondary" onclick="mostrarPegarCodigo()">Pegar Código</button>
+        </div>
+
+        <div id="cargaArchivoDiv" style="display:none;">
+            <input type="file" id="inputArchivo" accept=".geojson,.json,.csv,.wkt,.kmz,.zip" />
+        </div>
+
+        <div id="pegarCodigoDiv" style="display:none;">
+            <textarea id="codigoPegar" rows="6" placeholder="Pega tu código aquí..."></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="procesarCodigoPegar()">Cargar Código</button>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="cerrarModalCarga()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js" defer></script>
+
+</body>
+
+</html>
